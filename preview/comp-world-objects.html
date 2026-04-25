@@ -1,0 +1,42 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="_card.css"></head>
+<body><div class="card">
+<style>
+  .stage {
+    height: 200px;
+    border-radius: 14px;
+    background: linear-gradient(180deg, #1F5B82 0%, #0A1F3D 60%, #050E22 100%);
+    position: relative; overflow: hidden;
+    display: flex; justify-content: center; align-items: center; gap: 36px;
+  }
+  .stage::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(2px 2px at 18% 22%, rgba(255,255,255,0.5), transparent 60%),
+      radial-gradient(2px 2px at 70% 35%, rgba(255,255,255,0.4), transparent 60%),
+      radial-gradient(1px 1px at 42% 76%, rgba(255,255,255,0.4), transparent 60%);
+  }
+  .item { display: flex; flex-direction: column; align-items: center; gap: 6px; position: relative; z-index: 2; }
+  .lbl { font-size: 11px; color: #A9C0D6; }
+  .egg-wrap { animation: bob 4s ease-in-out infinite; }
+  .fish-wrap { animation: bob 3.5s ease-in-out infinite; }
+  @keyframes bob { 0%,100% { transform: translateY(-3px); } 50% { transform: translateY(3px); } }
+</style>
+<div class="card-title">World objects · eggs and fish (bob, glow)</div>
+<div class="stage">
+  <div class="item">
+    <div class="egg-wrap" style="filter: drop-shadow(0 0 16px rgba(255,233,168,0.5))">
+      <img src="../assets/icon-egg.svg" height="80"/>
+    </div>
+    <div class="lbl">egg · 13h to hatch</div>
+  </div>
+  <div class="item">
+    <div class="fish-wrap"><img src="../assets/creatures/fish-generic.svg" height="48"/></div>
+    <div class="lbl">광어 · 47 days ago</div>
+  </div>
+  <div class="item">
+    <div class="fish-wrap" style="animation-delay: -1.2s; filter: drop-shadow(0 0 12px rgba(255,123,182,0.45))"><img src="../assets/creatures/jellyfish.svg" height="80"/></div>
+    <div class="lbl">해파리 · new</div>
+  </div>
+</div>
+</div></body></html>

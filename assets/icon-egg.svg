@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 80" width="64" height="80">
+  <defs>
+    <radialGradient id="eggGlow" cx="40%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"></stop>
+      <stop offset="40%" stop-color="#FFE9A8" stop-opacity="0.75"></stop>
+      <stop offset="100%" stop-color="#5BC0FF" stop-opacity="0.4"></stop>
+    </radialGradient>
+  </defs>
+  <ellipse cx="32" cy="42" rx="22" ry="30" fill="url(#eggGlow)"></ellipse>
+  <ellipse cx="32" cy="42" rx="22" ry="30" fill="none" stroke="#D6E4F0" stroke-width="0.8" opacity="0.6"></ellipse>
+  
+  <ellipse cx="26" cy="32" rx="6" ry="9" fill="#FFFFFF" opacity="0.45"></ellipse>
+</svg>

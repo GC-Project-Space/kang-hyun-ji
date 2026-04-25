@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 60" fill="none">
+  <!-- 잠망경 -->
+  <rect x="52" y="2" width="5" height="14" rx="2.5" fill="#6FE0D9" opacity="0.9"/>
+  <rect x="48" y="2" width="13" height="4" rx="2" fill="#6FE0D9" opacity="0.9"/>
+
+  <!-- 선체 본체 -->
+  <path d="M18 28 Q18 14 36 14 L84 14 Q102 14 102 28 Q102 42 84 42 L36 42 Q18 42 18 28 Z" fill="#1A6B8A"/>
+  <path d="M18 28 Q18 14 36 14 L84 14 Q102 14 102 28 Q102 42 84 42 L36 42 Q18 42 18 28 Z" fill="url(#hullGrad)"/>
+
+  <!-- 선체 상단 하이라이트 -->
+  <path d="M36 16 Q60 13 84 16" stroke="rgba(111,224,217,0.3)" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- 선두 (노즈) -->
+  <path d="M18 22 L8 28 L18 34 Z" fill="#1A6B8A"/>
+  <path d="M18 22 L8 28 L18 34 Z" fill="url(#noseGrad)"/>
+
+  <!-- 프로펠러 -->
+  <circle cx="102" cy="28" r="3" fill="#2A8FAA"/>
+  <ellipse cx="102" cy="21" rx="2.5" ry="5" rx="2.5" fill="#3AACC2" opacity="0.8"/>
+  <ellipse cx="102" cy="35" rx="2.5" ry="5" rx="2.5" fill="#3AACC2" opacity="0.8"/>
+  <ellipse cx="96" cy="28" rx="5" ry="2.5" fill="#3AACC2" opacity="0.8"/>
+  <ellipse cx="108" cy="28" rx="5" ry="2.5" fill="#3AACC2" opacity="0.8"/>
+
+  <!-- 현창 (포트홀) -->
+  <circle cx="40" cy="28" r="7" fill="#0A2A3A" stroke="#6FE0D9" stroke-width="1.5" opacity="0.9"/>
+  <circle cx="40" cy="28" r="5" fill="#0D3A50"/>
+  <circle cx="38" cy="26" r="1.5" fill="rgba(111,224,217,0.4)"/>
+
+  <circle cx="62" cy="28" r="6" fill="#0A2A3A" stroke="#6FE0D9" stroke-width="1.2" opacity="0.8"/>
+  <circle cx="62" cy="28" r="4" fill="#0D3A50"/>
+  <circle cx="60.5" cy="26.5" r="1.2" fill="rgba(111,224,217,0.4)"/>
+
+  <circle cx="80" cy="28" r="5" fill="#0A2A3A" stroke="#6FE0D9" stroke-width="1.1" opacity="0.7"/>
+  <circle cx="80" cy="28" r="3.2" fill="#0D3A50"/>
+
+  <!-- 상단 핀 (세일) -->
+  <path d="M50 14 L50 10 Q54 6 58 10 L58 14 Z" fill="#2A8FAA"/>
+
+  <!-- 기포 -->
+  <circle cx="10" cy="22" r="2" fill="rgba(111,224,217,0.5)"/>
+  <circle cx="6" cy="30" r="1.3" fill="rgba(111,224,217,0.35)"/>
+  <circle cx="12" cy="35" r="1.6" fill="rgba(111,224,217,0.4)"/>
+
+  <defs>
+    <linearGradient id="hullGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2A8FAA" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#0F4A62" stop-opacity="0.6"/>
+    </linearGradient>
+    <linearGradient id="noseGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0F4A62"/>
+      <stop offset="100%" stop-color="#1A6B8A"/>
+    </linearGradient>
+  </defs>
+</svg>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <title>Deep Sea Diary · Web</title>
+  <link rel="stylesheet" href="../../colors_and_type.css" />
+  <link rel="stylesheet" href="web.css" />
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div id="root"></div>
+  <script src="../app/zones.js"></script>
+  <script type="text/babel" src="../app/Collection.jsx"></script>
+  <script type="text/babel" src="Header.jsx"></script>
+  <script type="text/babel" src="CollectionSidebar.jsx"></script>
+  <script type="text/babel" src="OceanPanel.jsx"></script>
+  <script type="text/babel" src="DiaryPanel.jsx"></script>
+  <script type="text/babel" data-presets="env,react">
+    const { useState } = React;
+    const objects = [
+      { kind: 'fish',  x: 22, depth: 80,   src: '../../assets/creatures/fish-generic.svg', glow: 'rgba(255,233,168,0.4)', label: '광어 · 12 days ago' },
+      { kind: 'fish',  x: 70, depth: 140,  src: '../../assets/creatures/fish-generic.svg', glow: 'rgba(91,192,255,0.4)',  label: '돌고래 · 8 days ago' },
+      { kind: 'jelly', x: 38, depth: 720,  src: '../../assets/creatures/jellyfish.svg',    glow: 'rgba(255,123,182,0.55)', label: '해파리 · 3 days ago' },
+      { kind: 'egg',   x: 56, depth: 1240 },
+      { kind: 'fish',  x: 28, depth: 1900, src: '../../assets/creatures/fish-generic.svg', glow: 'rgba(91,192,255,0.5)', label: '램프어' },
+      { kind: 'angler',x: 62, depth: 3200, src: '../../assets/creatures/anglerfish.svg',   glow: 'rgba(255,159,77,0.5)',  label: '초롱아귀' },
+    ];
+    const recent = [
+      { name: '해파리', src: '../../assets/creatures/jellyfish.svg',    glow: 'rgba(255,123,182,0.5)', depth: 820,  daysAgo: 3,  diary: '잠이 오지 않는 밤이었다. 창문 너머로 차가운 빛이 걸려 있었다.' },
+      { name: '돌고래', src: '../../assets/creatures/fish-generic.svg', glow: 'rgba(91,192,255,0.4)',  depth: 140,  daysAgo: 8,  diary: '오랜만에 친구에게서 연락이 왔다. 별 일은 없었지만 안도감이 들었다.' },
+      { name: '램프어', src: '../../assets/creatures/fish-generic.svg', glow: 'rgba(91,192,255,0.5)',  depth: 1900, daysAgo: 47, diary: '비가 오는 화요일이었다. 점심으로 먹은 칼국수가 따뜻했다.' },
+    ];
+    function App() {
+      const [depth, setDepth] = useState(1240);
+      const zone = zoneForDepth(depth);
+      return (
+        <div className="app-shell">
+          <WebHeader depth={depth} zone={zone} />
+          <CollectionSidebar onPick={() => {}} />
+          <OceanPanel depth={depth} setDepth={setDepth} zone={zone} objects={objects} onPickEntry={() => {}} />
+          <DiaryPanel depth={depth} zone={zone} recent={recent} onWrite={() => {}} />
+        </div>
+      );
+    }
+    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+  </script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="_card.css"></head>
+<body><div class="card">
+<style>
+  .zones { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+  .zone {
+    border-radius: 12px;
+    height: 110px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(120,220,255,0.12);
+  }
+  .zone .name { font-size: 12px; font-weight: 500; letter-spacing: -0.01em; }
+  .zone .range { font-size: 10px; opacity: 0.7; }
+  .zone .accent { width: 14px; height: 14px; border-radius: 50%; align-self: flex-end; }
+  .z1 { background: linear-gradient(180deg, #6EC3E8, #2E7BA8); color: #F2EAD3; }
+  .z2 { background: linear-gradient(180deg, #1F5B82, #0F3354); color: #E4EEF7; }
+  .z3 { background: linear-gradient(180deg, #0A1F3D, #050E22); color: #D6E4F0; }
+  .z4 { background: linear-gradient(180deg, #0A0418, #04020C); color: #C8C4E0; }
+  .z5 { background: linear-gradient(180deg, #020108, #000); color: #E8E5F5; }
+</style>
+<div class="card-title">Depth zones · 수심 구역</div>
+<div class="zones">
+  <div class="zone z1"><div><div class="name">Sunlight</div><div class="range">0–200m</div></div><div class="accent" style="background:#FFE9A8;box-shadow:0 0 10px #FFE9A8aa"></div></div>
+  <div class="zone z2"><div><div class="name">Twilight</div><div class="range">200–1,000m</div></div><div class="accent" style="background:#6FE0D9;box-shadow:0 0 10px #6FE0D9aa"></div></div>
+  <div class="zone z3"><div><div class="name">Midnight</div><div class="range">1,000–4,000m</div></div><div class="accent" style="background:#5BC0FF;box-shadow:0 0 10px #5BC0FFaa"></div></div>
+  <div class="zone z4"><div><div class="name">Abyss</div><div class="range">4,000–6,000m</div></div><div class="accent" style="background:#B27DFF;box-shadow:0 0 10px #B27DFFaa"></div></div>
+  <div class="zone z5"><div><div class="name">Trench</div><div class="range">6,000m+</div></div><div class="accent" style="background:#FF9F4D;box-shadow:0 0 12px #FF9F4Daa"></div></div>
+</div>
+</div></body></html>

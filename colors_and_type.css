@@ -1,0 +1,372 @@
+/* ============================================================================
+   Deep Sea Diary — Design Tokens
+   Colors, typography, spacing, radii, motion, surfaces.
+   Korean-first; depth-zone driven.
+   ============================================================================ */
+
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css');
+@import url('https://fonts.googleapis.com/css2?family=Playwrite+NZ:wght@100..400&display=swap');
+
+/* Brand-supplied: Noto Serif KR (variable). Used for diary body. */
+@font-face {
+  font-family: 'Noto Serif KR';
+  src: url('fonts/NotoSerifKR-VariableFont_wght.ttf') format('truetype-variations');
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+
+  /* --------------------------------------------------------------------------
+     1. DEPTH ZONE PALETTES
+     Each zone has bg-deep (further from camera) and bg-near (water at eye)
+     plus a fg pair (primary + secondary text against that zone).
+     -------------------------------------------------------------------------- */
+
+  /* Sunlight — 0 to 200m */
+  --zone-sunlight-bg-near:   #6EC3E8;
+  --zone-sunlight-bg-deep:   #2E7BA8;
+  --zone-sunlight-fg-1:      #F2EAD3;  /* warm cream */
+  --zone-sunlight-fg-2:      #DDE9F2;
+  --zone-sunlight-accent:    #FFE9A8;  /* sun-shaft warmth */
+
+  /* Twilight — 200 to 1,000m */
+  --zone-twilight-bg-near:   #1F5B82;
+  --zone-twilight-bg-deep:   #0F3354;
+  --zone-twilight-fg-1:      #E4EEF7;
+  --zone-twilight-fg-2:      #A9C0D6;
+  --zone-twilight-accent:    #6FE0D9;  /* fading teal */
+
+  /* Midnight — 1,000 to 4,000m */
+  --zone-midnight-bg-near:   #0A1F3D;
+  --zone-midnight-bg-deep:   #050E22;
+  --zone-midnight-fg-1:      #D6E4F0;
+  --zone-midnight-fg-2:      #7E94B0;
+  --zone-midnight-accent:    #5BC0FF;  /* cool cyan */
+
+  /* Abyss — 4,000 to 6,000m */
+  --zone-abyss-bg-near:      #0A0418;
+  --zone-abyss-bg-deep:      #04020C;
+  --zone-abyss-fg-1:         #C8C4E0;
+  --zone-abyss-fg-2:         #6B6585;
+  --zone-abyss-accent:       #B27DFF;  /* violet bioluminescence */
+
+  /* Trench — 6,000m+ */
+  --zone-trench-bg-near:     #020108;
+  --zone-trench-bg-deep:     #000000;
+  --zone-trench-fg-1:        #E8E5F5;
+  --zone-trench-fg-2:        #4A4660;
+  --zone-trench-accent:      #FF9F4D;  /* anglerfish lure amber */
+
+  /* --------------------------------------------------------------------------
+     2. BIOLUMINESCENT ACCENTS
+     The ONLY saturated colors in chrome. Used for active/live elements.
+     -------------------------------------------------------------------------- */
+
+  --biolum-cyan:        #5BC0FF;  /* primary action / depth meter */
+  --biolum-cyan-glow:   rgba(91, 192, 255, 0.45);
+  --biolum-cyan-20:     rgba(91, 192, 255, 0.20);
+  --biolum-cyan-50:     rgba(91, 192, 255, 0.50);
+
+  --biolum-jelly:       #FF7BB6;  /* unread / new entry pulse */
+  --biolum-jelly-glow:  rgba(255, 123, 182, 0.45);
+
+  --biolum-amber:       #FF9F4D;  /* anglerfish / NPC encounter */
+  --biolum-amber-glow:  rgba(255, 159, 77, 0.45);
+
+  --biolum-violet:      #B27DFF;  /* abyss / rare hatching */
+  --biolum-violet-glow: rgba(178, 125, 255, 0.45);
+
+  --biolum-mint:        #6FE0D9;  /* gentle confirmation */
+  --biolum-mint-glow:   rgba(111, 224, 217, 0.45);
+
+  /* --------------------------------------------------------------------------
+     3. NEUTRALS
+     For diary text, chrome labels. Note: no pure white, no pure black-as-fg.
+     -------------------------------------------------------------------------- */
+
+  --neutral-cream:      #F2EAD3;  /* warm fg, surface zone */
+  --neutral-ghost:      #D6E4F0;  /* cool fg, deep zone */
+  --neutral-fog:        #A9C0D6;
+  --neutral-haze:       #7E94B0;
+  --neutral-deep:       #4A5C75;
+  --neutral-ink:        #0A1325;  /* darkest UI surface (still not pure black) */
+
+  /* --------------------------------------------------------------------------
+     4. SEMANTIC (current-depth) — these are what UI components consume.
+     The app rebinds these as the user descends.
+     Defaults below are Twilight (a comfortable middle).
+     -------------------------------------------------------------------------- */
+
+  --depth-bg-near:    var(--zone-twilight-bg-near);
+  --depth-bg-deep:    var(--zone-twilight-bg-deep);
+  --depth-fg-1:       var(--zone-twilight-fg-1);
+  --depth-fg-2:       var(--zone-twilight-fg-2);
+  --depth-accent:     var(--zone-twilight-accent);
+
+  --bg:               var(--depth-bg-deep);
+  --fg-1:             var(--depth-fg-1);
+  --fg-2:             var(--depth-fg-2);
+  --accent:           var(--biolum-cyan);
+
+  /* --------------------------------------------------------------------------
+     5. SURFACES (glass)
+     -------------------------------------------------------------------------- */
+
+  --glass-bg:         rgba(8, 24, 40, 0.55);
+  --glass-bg-strong:  rgba(8, 24, 40, 0.75);
+  --glass-bg-weak:    rgba(8, 24, 40, 0.30);
+  --glass-edge:       rgba(120, 220, 255, 0.18);
+  --glass-edge-bright:rgba(120, 220, 255, 0.32);
+  --glass-blur:       blur(20px);
+  --glass-blur-strong:blur(40px);
+  --glass-blur-weak:  blur(12px);
+
+  /* --------------------------------------------------------------------------
+     6. TYPOGRAPHY
+     -------------------------------------------------------------------------- */
+
+  --font-display: 'Playwrite NZ', 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-body:    'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-diary:   'Noto Serif KR', 'Pretendard', Georgia, serif;
+  --font-mono:    ui-monospace, 'SF Mono', Menlo, monospace;
+  --font-num:     'Pretendard', system-ui, sans-serif;
+
+  /* Type scale — mobile-first; every step has line-height + tracking.
+     Korean reads dense; weights skew light. */
+
+  --type-hero-size:    44px;
+  --type-hero-lh:      1.15;
+  --type-hero-weight:  300;
+  --type-hero-track:   -0.02em;
+
+  --type-h1-size:      32px;
+  --type-h1-lh:        1.2;
+  --type-h1-weight:    400;
+  --type-h1-track:     -0.015em;
+
+  --type-h2-size:      24px;
+  --type-h2-lh:        1.3;
+  --type-h2-weight:    400;
+  --type-h2-track:     -0.01em;
+
+  --type-h3-size:      18px;
+  --type-h3-lh:        1.4;
+  --type-h3-weight:    500;
+  --type-h3-track:     -0.005em;
+
+  --type-body-size:    15px;
+  --type-body-lh:      1.6;
+  --type-body-weight:  400;
+
+  --type-diary-size:   17px;
+  --type-diary-lh:     1.75;
+  --type-diary-weight: 400;
+
+  --type-caption-size: 13px;
+  --type-caption-lh:   1.45;
+  --type-caption-weight:400;
+
+  --type-hud-size:     12px;
+  --type-hud-lh:       1.2;
+  --type-hud-weight:   500;
+  --type-hud-track:    0.04em; /* hud is tracked open */
+
+  --type-num-size:     22px;     /* depth readout */
+  --type-num-lh:       1;
+  --type-num-weight:   500;
+  --type-num-track:    -0.01em;
+
+  /* --------------------------------------------------------------------------
+     7. SPACING (4px base)
+     -------------------------------------------------------------------------- */
+
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  20px;
+  --space-6:  24px;
+  --space-8:  32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+
+  /* --------------------------------------------------------------------------
+     8. RADII
+     -------------------------------------------------------------------------- */
+
+  --radius-xs:    4px;
+  --radius-sm:    8px;
+  --radius-md:    12px;
+  --radius-lg:    16px;
+  --radius-xl:    24px;
+  --radius-pill:  999px;
+
+  /* --------------------------------------------------------------------------
+     9. SHADOWS / GLOW
+     Outer drop shadows are FORBIDDEN. Glow only.
+     -------------------------------------------------------------------------- */
+
+  --glow-sm:    0 0 8px  var(--biolum-cyan-20);
+  --glow-md:    0 0 16px var(--biolum-cyan-20);
+  --glow-lg:    0 0 24px var(--biolum-cyan-glow);
+  --glow-xl:    0 0 48px var(--biolum-cyan-glow);
+
+  --glow-jelly: 0 0 24px var(--biolum-jelly-glow);
+  --glow-amber: 0 0 24px var(--biolum-amber-glow);
+  --glow-violet:0 0 24px var(--biolum-violet-glow);
+  --glow-mint:  0 0 24px var(--biolum-mint-glow);
+
+  /* Inner highlights for cards (top brighter, bottom dimmer) */
+  --inner-edge: inset 0 1px 0 rgba(255,255,255,0.06), inset 0 -1px 0 rgba(0,0,0,0.25);
+
+  /* --------------------------------------------------------------------------
+     10. MOTION
+     -------------------------------------------------------------------------- */
+
+  --ease-drift:  cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-rise:   cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-sink:   cubic-bezier(0.45, 0, 0.55, 1);
+
+  --dur-fast:   200ms;
+  --dur-base:   400ms;
+  --dur-slow:   700ms;
+  --dur-epic:   1400ms; /* hatching, NPC arrival, treasure rise */
+
+  /* --------------------------------------------------------------------------
+     11. Z LAYERS
+     -------------------------------------------------------------------------- */
+
+  --z-world:    1;
+  --z-creature: 10;
+  --z-particle: 5;
+  --z-hud:      100;
+  --z-modal:    1000;
+  --z-toast:    1100;
+}
+
+/* =====================================================================
+   SEMANTIC ELEMENT STYLES
+   These are intentionally light; components own most of their styling.
+   ===================================================================== */
+
+html, body {
+  background: var(--bg);
+  color: var(--fg-1);
+  font-family: var(--font-body);
+  font-size: var(--type-body-size);
+  line-height: var(--type-body-lh);
+  font-weight: var(--type-body-weight);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, .h-hero {
+  font-family: var(--font-display);
+  font-size: var(--type-hero-size);
+  line-height: var(--type-hero-lh);
+  font-weight: var(--type-hero-weight);
+  letter-spacing: var(--type-hero-track);
+  color: var(--fg-1);
+  margin: 0;
+}
+
+h2, .h1 {
+  font-family: var(--font-display);
+  font-size: var(--type-h1-size);
+  line-height: var(--type-h1-lh);
+  font-weight: var(--type-h1-weight);
+  letter-spacing: var(--type-h1-track);
+  color: var(--fg-1);
+  margin: 0;
+}
+
+h3, .h2 {
+  font-family: var(--font-display);
+  font-size: var(--type-h2-size);
+  line-height: var(--type-h2-lh);
+  font-weight: var(--type-h2-weight);
+  letter-spacing: var(--type-h2-track);
+  color: var(--fg-1);
+  margin: 0;
+}
+
+h4, .h3 {
+  font-family: var(--font-display);
+  font-size: var(--type-h3-size);
+  line-height: var(--type-h3-lh);
+  font-weight: var(--type-h3-weight);
+  letter-spacing: var(--type-h3-track);
+  color: var(--fg-1);
+  margin: 0;
+}
+
+p, .body {
+  font-family: var(--font-body);
+  font-size: var(--type-body-size);
+  line-height: var(--type-body-lh);
+  font-weight: var(--type-body-weight);
+  color: var(--fg-1);
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.diary {
+  font-family: var(--font-diary);
+  font-size: var(--type-diary-size);
+  line-height: var(--type-diary-lh);
+  font-weight: var(--type-diary-weight);
+  color: var(--fg-1);
+  text-wrap: pretty;
+}
+
+.caption {
+  font-family: var(--font-body);
+  font-size: var(--type-caption-size);
+  line-height: var(--type-caption-lh);
+  color: var(--fg-2);
+}
+
+.hud {
+  font-family: var(--font-display);
+  font-size: var(--type-hud-size);
+  line-height: var(--type-hud-lh);
+  font-weight: var(--type-hud-weight);
+  letter-spacing: var(--type-hud-track);
+  text-transform: lowercase;
+  color: var(--fg-2);
+}
+
+.num {
+  font-family: var(--font-num);
+  font-feature-settings: 'tnum' 1, 'lnum' 1;
+  font-size: var(--type-num-size);
+  line-height: var(--type-num-lh);
+  font-weight: var(--type-num-weight);
+  letter-spacing: var(--type-num-track);
+  color: var(--fg-1);
+}
+
+/* Glass surface utility */
+.glass {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-edge);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--inner-edge);
+}
+
+/* Marine snow particle base (animated by JS in components) */
+.particle {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.6);
+  filter: blur(1px);
+  pointer-events: none;
+}

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 80" fill="none">
+  <!-- 낚싯줄 -->
+  <line x1="80" y1="0" x2="80" y2="72" stroke="rgba(255,255,255,0.35)" stroke-width="1" stroke-dasharray="3 3"/>
+  <!-- 낚시찌 -->
+  <ellipse cx="80" cy="72" rx="4" ry="3" fill="#FF6B6B" opacity="0.9"/>
+
+  <!-- 배 본체 -->
+  <path d="M20 36 Q80 52 140 36 L132 50 Q80 66 28 50 Z" fill="#8B6F47"/>
+  <path d="M24 36 Q80 50 136 36" stroke="#6B5030" stroke-width="2" fill="none"/>
+
+  <!-- 배 내부 -->
+  <path d="M30 38 Q80 50 130 38 L126 46 Q80 58 34 46 Z" fill="#A0825A"/>
+
+  <!-- 노 왼쪽 -->
+  <rect x="12" y="34" width="28" height="4" rx="2" fill="#C4944A" transform="rotate(-15 26 36)"/>
+  <rect x="4" y="30" width="12" height="6" rx="3" fill="#B8823A" transform="rotate(-15 10 33)"/>
+
+  <!-- 노 오른쪽 -->
+  <rect x="120" y="34" width="28" height="4" rx="2" fill="#C4944A" transform="rotate(15 134 36)"/>
+  <rect x="144" y="30" width="12" height="6" rx="3" fill="#B8823A" transform="rotate(15 150 33)"/>
+
+  <!-- 나무 결 -->
+  <line x1="50" y1="42" x2="52" y2="50" stroke="#7A5C30" stroke-width="1" opacity="0.5"/>
+  <line x1="80" y1="44" x2="80" y2="54" stroke="#7A5C30" stroke-width="1" opacity="0.5"/>
+  <line x1="110" y1="42" x2="108" y2="50" stroke="#7A5C30" stroke-width="1" opacity="0.5"/>
+</svg>

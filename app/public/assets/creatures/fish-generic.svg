@@ -1,0 +1,22 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 60" width="120" height="60">
+  <defs>
+    <linearGradient id="fishBody" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0%" stop-color="#3D5A7A"></stop>
+      <stop offset="100%" stop-color="#1A2A42"></stop>
+    </linearGradient>
+  </defs>
+  
+  <path d="M 18 30 Q 30 8 70 12 Q 96 14 104 26 Q 96 40 70 44 Q 30 48 18 30 Z" fill="url(#fishBody)" stroke="#5BC0FF" stroke-width="0.6" opacity="0.95"></path>
+  
+  <path d="M 18 30 L 4 18 L 8 30 L 4 42 Z" fill="#1A2A42" stroke="#5BC0FF" stroke-width="0.6"></path>
+  
+  <path d="M 50 14 L 60 4 L 70 12 Z" fill="#1A2A42" stroke="#5BC0FF" stroke-width="0.6"></path>
+  
+  <circle cx="92" cy="24" r="2.5" fill="#FFE9A8"></circle>
+  <circle cx="92" cy="24" r="1.2" fill="#0A1325"></circle>
+  
+  <circle cx="60" cy="32" r="1.2" fill="#5BC0FF" opacity="0.9"></circle>
+  <circle cx="72" cy="36" r="1" fill="#5BC0FF" opacity="0.7"></circle>
+  <circle cx="48" cy="36" r="0.8" fill="#5BC0FF" opacity="0.7"></circle>
+</svg>

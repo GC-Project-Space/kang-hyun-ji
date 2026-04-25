@@ -1,0 +1,49 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="_card.css"></head>
+<body><div class="card">
+<style>
+  .stage {
+    height: 180px;
+    border-radius: 14px;
+    background: linear-gradient(180deg, #1F5B82, #0A1F3D);
+    position: relative;
+    overflow: hidden;
+    display: flex; align-items: center; justify-content: center; gap: 14px;
+    padding: 0 24px;
+  }
+  .stage::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(2px 2px at 12% 28%, rgba(255,255,255,0.5), transparent 60%),
+      radial-gradient(2px 2px at 78% 18%, rgba(255,255,255,0.4), transparent 60%),
+      radial-gradient(1px 1px at 32% 70%, rgba(255,255,255,0.5), transparent 60%),
+      radial-gradient(1px 1px at 88% 60%, rgba(255,255,255,0.3), transparent 60%);
+  }
+  .btn {
+    position: relative;
+    border: 1px solid rgba(120,220,255,0.45);
+    background: rgba(8,24,40,0.55);
+    backdrop-filter: blur(20px);
+    color: #5BC0FF;
+    border-radius: 999px;
+    padding: 12px 20px;
+    font-family: var(--font-display); font-size: 14px; font-weight: 500;
+    letter-spacing: -0.005em;
+  }
+  .btn.primary {
+    border-color: #5BC0FF; box-shadow: 0 0 18px rgba(91,192,255,0.4);
+    color: #E4EEF7;
+  }
+  .btn.amber { border-color: #FF9F4D; color: #FF9F4D; box-shadow: 0 0 18px rgba(255,159,77,0.35); }
+  .btn.ghost { border-color: rgba(120,220,255,0.18); color: #A9C0D6; }
+  .btn.dis   { opacity: 0.3; }
+</style>
+<div class="card-title">Buttons · capsule, translucent, glow on press</div>
+<div class="stage">
+  <button class="btn primary">일기 쓰기</button>
+  <button class="btn">depth 1,240m</button>
+  <button class="btn amber">talk to diver</button>
+  <button class="btn ghost">cancel</button>
+  <button class="btn dis">disabled</button>
+</div>
+</div></body></html>

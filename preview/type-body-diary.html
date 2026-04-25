@@ -1,0 +1,31 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="_card.css">
+<style>@font-face { font-family: 'Noto Serif KR'; src: url('../fonts/NotoSerifKR-VariableFont_wght.ttf') format('truetype-variations'); font-weight: 200 900; font-display: swap; }</style>
+</head>
+<body><div class="card">
+<style>
+  .col2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .meta { font-family: ui-monospace, monospace; font-size: 10px; color: #7E94B0; margin-bottom: 8px; }
+  .body { font-family: var(--font-body); font-size: 15px; line-height: 1.6; color: #D6E4F0; }
+  .diary { font-family: 'Noto Serif KR', serif; font-weight: 400; font-size: 17px; line-height: 1.75; color: #F2EAD3; }
+  .caption { font-size: 13px; line-height: 1.45; color: #A9C0D6; }
+  .hud { font-family: var(--font-display); font-size: 12px; font-weight: 500; letter-spacing: 0.04em; text-transform: lowercase; color: #7E94B0; }
+  .num { font-family: var(--font-display); font-feature-settings: 'tnum' 1; font-size: 22px; font-weight: 500; color: #5BC0FF; letter-spacing: -0.01em; }
+</style>
+<div class="card-title">Body · Diary · HUD</div>
+<div class="col2">
+  <div>
+    <div class="meta">body · pretendard 15 / 1.6</div>
+    <div class="body">바다는 깊을수록 조용해집니다. 오늘은 어디까지 내려가 볼까요.</div>
+    <div style="height:14px"></div>
+    <div class="meta">caption · 13 / 1.45</div>
+    <div class="caption">undiscovered · try going deeper</div>
+  </div>
+  <div>
+    <div class="meta">diary · noto serif kr 17 / 1.75</div>
+    <div class="diary">3월의 바람이 어딘가 익숙했다. 작년 이맘때 적은 것을 다시 읽고 싶어졌다.</div>
+    <div style="height:14px"></div>
+    <div class="meta">hud + num · readout</div>
+    <div style="display:flex;align-items:baseline;gap:10px"><span class="num">1,240</span><span class="hud">meters · twilight</span></div>
+  </div>
+</div>
+</div></body></html>

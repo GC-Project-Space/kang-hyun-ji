@@ -1,0 +1,47 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="_card.css"></head>
+<body><div class="card">
+<style>
+  .stage {
+    height: 200px;
+    border-radius: 14px;
+    background: linear-gradient(180deg, #0A0418, #04020C);
+    position: relative; overflow: hidden;
+    padding: 18px;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+  }
+  .slot {
+    background: rgba(8, 24, 40, 0.45);
+    border: 1px solid rgba(120,220,255,0.18);
+    border-radius: 16px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), inset 0 -1px 0 rgba(0,0,0,0.25);
+    backdrop-filter: blur(20px);
+    padding: 12px;
+    display: flex; flex-direction: column; gap: 8px; align-items: center;
+    position: relative;
+  }
+  .creature { height: 60px; display: flex; align-items: center; justify-content: center; }
+  .nm { font-size: 11px; color: #D6E4F0; }
+  .meta { font-size: 9px; color: #7E94B0; font-family: ui-monospace, monospace; }
+  .undisc .nm { color: #4A4660; }
+  .undisc .meta { color: #4A4660; }
+</style>
+<div class="card-title">Collection slots · color when discovered, silhouette when not</div>
+<div class="stage">
+  <div class="slot">
+    <div class="creature"><img src="../assets/creatures/jellyfish.svg" height="60"/></div>
+    <div class="nm">해파리</div><div class="meta">820m</div>
+  </div>
+  <div class="slot">
+    <div class="creature"><img src="../assets/creatures/anglerfish.svg" height="48"/></div>
+    <div class="nm">초롱아귀</div><div class="meta">3,200m</div>
+  </div>
+  <div class="slot undisc">
+    <div class="creature"><img src="../assets/creatures/silhouette-unknown.svg" height="40"/></div>
+    <div class="nm">undiscovered</div><div class="meta">~1,500m</div>
+  </div>
+  <div class="slot undisc">
+    <div class="creature"><img src="../assets/creatures/silhouette-unknown.svg" height="40"/></div>
+    <div class="nm">undiscovered</div><div class="meta">~5,000m</div>
+  </div>
+</div>
+</div></body></html>
