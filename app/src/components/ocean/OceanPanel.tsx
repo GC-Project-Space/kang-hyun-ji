@@ -7,14 +7,18 @@ import Particles from './Particles'
 
 interface Props {
   depth: number
-  setDepth: React.Dispatch<React.SetStateAction<number>>
+  setDepth: (d: number) => void
   zone: Zone
   objects: WorldObjectType[]
   onPickEntry: (o: WorldObjectType) => void
+  onPickEgg: (diaryId: number) => void
 }
 
-export default function OceanPanel({ depth, setDepth, zone, objects, onPickEntry }: Props) {
+export default function OceanPanel({ depth, setDepth, zone, objects, onPickEntry, onPickEgg }: Props) {
   const panelRef = useRef<HTMLDivElement>(null)
+  const depthRef = useRef(depth)
+  depthRef.current = depth
+
   const visible = objects.filter((o) => Math.abs(o.depth - depth) < 200)
   const particlesOpacity = Math.min(0.45, Math.max(0, (depth - 150) / 350))
 
@@ -23,7 +27,7 @@ export default function OceanPanel({ depth, setDepth, zone, objects, onPickEntry
     if (!el) return
     const handler = (e: WheelEvent) => {
       e.preventDefault()
-      setDepth((prev) => Math.round(Math.min(1000, Math.max(0, prev + e.deltaY * 0.125))))
+      setDepth(Math.round(Math.min(1000, Math.max(0, depthRef.current + e.deltaY * 0.125))))
     }
     el.addEventListener('wheel', handler, { passive: false })
     return () => el.removeEventListener('wheel', handler)
@@ -126,7 +130,7 @@ export default function OceanPanel({ depth, setDepth, zone, objects, onPickEntry
 
       {/* world objects */}
       {visible.map((o, i) => (
-        <WorldObject key={i} obj={o} depth={depth} onPickEntry={onPickEntry} />
+        <WorldObject key={i} obj={o} depth={depth} onPickEntry={onPickEntry} onPickEgg={onPickEgg} />
       ))}
 
       <DepthSlider depth={depth} zone={zone} setDepth={setDepth} />

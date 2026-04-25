@@ -4,9 +4,10 @@ interface Props {
   obj: WorldObjectType
   depth: number
   onPickEntry: (o: WorldObjectType) => void
+  onPickEgg: (diaryId: number) => void
 }
 
-export default function WorldObject({ obj: o, depth, onPickEntry }: Props) {
+export default function WorldObject({ obj: o, depth, onPickEntry, onPickEgg }: Props) {
   const yPct = 38 + ((o.depth - depth) / 250) * 45
   const isPng = o.src?.endsWith('.png') ?? false
   const baseSize = isPng ? 72 : 60
@@ -14,7 +15,8 @@ export default function WorldObject({ obj: o, depth, onPickEntry }: Props) {
 
   if (o.kind === 'egg') {
     return (
-      <div
+      <button
+        onClick={() => { if (o.diaryId !== undefined) onPickEgg(o.diaryId) }}
         className="absolute flex flex-col items-center gap-1.5"
         style={{
           left: `${o.x}%`,
@@ -22,13 +24,16 @@ export default function WorldObject({ obj: o, depth, onPickEntry }: Props) {
           transform: 'translate(-50%, -50%)',
           filter: 'drop-shadow(0 0 18px rgba(255,233,168,0.5))',
           zIndex: 10,
+          background: 'none',
+          border: 'none',
+          cursor: o.diaryId !== undefined ? 'pointer' : 'default',
         }}
       >
         <img src="/assets/icon-egg.svg" width={44} height={56} alt="egg" />
         <span style={{ fontSize: 9, letterSpacing: '0.15em', color: 'rgba(255,233,168,0.7)', textTransform: 'uppercase' }}>
           diary egg
         </span>
-      </div>
+      </button>
     )
   }
 
