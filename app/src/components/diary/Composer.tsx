@@ -3,6 +3,7 @@ import type { Zone } from '../../types'
 import { formatDepth } from '../../lib/depth'
 import { useCreateDiary } from '../../api/hooks/useCreateDiary'
 import type { DiaryCategoryType } from '../../api/schemas/diary'
+import { useLocalDiariesStore } from '../../store/localDiariesStore'
 
 const CATEGORIES: DiaryCategoryType[] = ['감사', '일상', '감정', '목표', '기타']
 
@@ -18,25 +19,42 @@ export default function Composer({ depth, zone }: Props) {
   const [hovered, setHovered] = useState(false)
 
   const createDiary = useCreateDiary()
+  const addLocal = useLocalDiariesStore((s) => s.add)
   const canSubmit = title.trim().length > 0 && text.trim().length > 0 && !createDiary.isPending
 
   const handleSubmit = () => {
     if (!canSubmit) return
-    createDiary.mutate(
-      {
-        title: title.trim(),
-        content: text.trim(),
-        category,
-        diary_date: new Date().toISOString().slice(0, 10),
+    const input = {
+      title: title.trim(),
+      content: text.trim(),
+      category,
+      diary_date: new Date().toISOString().slice(0, 10),
+    }
+    createDiary.mutate(input, {
+      onSuccess: () => {
+        setTitle('')
+        setText('')
+        setCategory('일상')
       },
-      {
-        onSuccess: () => {
-          setTitle('')
-          setText('')
-          setCategory('일상')
-        },
+      onError: () => {
+        addLocal({
+          id: String(-Date.now()),
+          name: '알',
+          src: '/assets/icon-egg.svg',
+          glow: zone.accent,
+          depth,
+          daysAgo: 0,
+          diary: input.content.slice(0, 80),
+          title: input.title,
+          content: input.content,
+          date: input.diary_date,
+          mood: input.category,
+        })
+        setTitle('')
+        setText('')
+        setCategory('일상')
       },
-    )
+    })
   }
 
   return (
