@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Terminal CLI · Design System Preview</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --background: #0a0a0a;
+        --surface: #141414;
+        --surface-raised: #1c1c1c;
+        --surface-active: #262626;
+        --border: #2a2a2a;
+        --border-strong: #3d3d3d;
+        --foreground: #e8e8e8;
+        --fg-muted: #888888;
+        --fg-subtle: #555555;
+        --primary: #00d26a;
+        --on-primary: #0a0a0a;
+        --amber: #ffb800;
+        --cyan: #5bcefa;
+        --magenta: #ff79c6;
+        --red: #ff6b6b;
+        --blue: #6bb3ff;
+        --radius-sm: 2px;
+        --radius: 4px;
+        --radius-md: 6px;
+        --radius-lg: 8px;
+        --inset-screen: inset 0 0 0 1px rgba(255, 255, 255, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+        --glow-primary: 0 0 0 1px rgba(0, 210, 106, 0.4), 0 0 24px -4px rgba(0, 210, 106, 0.3);
+      }
+      * { box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        background: var(--background);
+        color: var(--foreground);
+        font-family: "JetBrains Mono", ui-monospace, monospace;
+        font-size: 14px;
+        line-height: 22px;
+        font-variant-numeric: tabular-nums;
+        -webkit-font-smoothing: antialiased;
+      }
+      main {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 56px 24px 96px;
+      }
+      header.hero {
+        padding-bottom: 48px;
+        border-bottom: 1px solid var(--border);
+        margin-bottom: 56px;
+      }
+      header.hero .eyebrow {
+        color: var(--primary);
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 0.04em;
+      }
+      header.hero h1 {
+        font-size: 48px;
+        line-height: 56px;
+        letter-spacing: -0.03em;
+        font-weight: 700;
+        margin: 16px 0 20px;
+      }
+      header.hero h1 .cursor {
+        display: inline-block;
+        width: 22px;
+        height: 44px;
+        background: var(--primary);
+        vertical-align: -8px;
+        margin-left: 8px;
+        animation: blink 1s step-end infinite;
+      }
+      @keyframes blink { 50% { opacity: 0; } }
+      header.hero p {
+        color: var(--fg-muted);
+        font-size: 14px;
+        max-width: 640px;
+        margin: 0 0 28px;
+      }
+      .cta-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+      .btn {
+        height: 32px;
+        padding: 0 14px;
+        border-radius: var(--radius);
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: background 0.12s, border-color 0.12s, box-shadow 0.12s;
+      }
+      .btn-primary {
+        background: var(--primary);
+        color: var(--on-primary);
+        border: 1px solid var(--primary);
+      }
+      .btn-primary:hover { box-shadow: var(--glow-primary); }
+      .btn-ghost {
+        background: transparent;
+        color: var(--foreground);
+        border: 1px solid var(--border-strong);
+      }
+      .btn-ghost:hover { background: var(--surface); border-color: var(--foreground); }
+      .kbd {
+        background: var(--surface-raised);
+        color: var(--fg-muted);
+        font-family: inherit;
+        font-size: 11px;
+        font-weight: 600;
+        padding: 2px 6px;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border-strong);
+      }
+      .section { margin-bottom: 64px; }
+      .section h2 {
+        font-size: 18px;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        margin: 0 0 24px;
+      }
+      .section h2::before { content: "## "; color: var(--primary); }
+      .grid-colors {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+        gap: 12px;
+      }
+      .swatch {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        padding: 16px;
+      }
+      .swatch .chip {
+        height: 56px;
+        border-radius: var(--radius);
+        border: 1px solid var(--border);
+        margin-bottom: 12px;
+      }
+      .swatch .name { color: var(--foreground); font-size: 12px; font-weight: 600; }
+      .swatch .hex { color: var(--fg-muted); font-size: 11px; margin-top: 4px; }
+      .typo-stack { display: flex; flex-direction: column; gap: 20px; }
+      .typo-row {
+        display: grid;
+        grid-template-columns: 140px 1fr;
+        gap: 24px;
+        align-items: baseline;
+        padding-bottom: 20px;
+        border-bottom: 1px dashed var(--border);
+      }
+      .typo-row .label { color: var(--fg-subtle); font-size: 11px; }
+      .terminal-box {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        box-shadow: var(--inset-screen);
+        overflow: hidden;
+      }
+      .terminal-box .titlebar {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 14px;
+        background: var(--surface-raised);
+        border-bottom: 1px solid var(--border);
+      }
+      .terminal-box .titlebar .dot {
+        width: 11px; height: 11px; border-radius: 9999px; background: var(--surface-active);
+      }
+      .terminal-box .titlebar .dot.r { background: var(--red); }
+      .terminal-box .titlebar .dot.y { background: var(--amber); }
+      .terminal-box .titlebar .dot.g { background: var(--primary); }
+      .terminal-box .titlebar .name { color: var(--fg-muted); font-size: 12px; margin-left: 12px; }
+      .terminal-box .body { padding: 18px 20px; font-size: 13px; line-height: 22px; }
+      .terminal-box .prompt { color: var(--primary); }
+      .terminal-box .out { color: var(--fg-muted); }
+      .terminal-box .ok { color: var(--primary); }
+      .terminal-box .warn { color: var(--amber); }
+      .terminal-box .err { color: var(--red); }
+      .terminal-box .info { color: var(--cyan); }
+      .grid-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        padding: 20px;
+      }
+      .card .row { display: flex; align-items: center; justify-content: space-between; }
+      .card .title { font-size: 14px; font-weight: 600; }
+      .status-dot {
+        width: 8px; height: 8px; border-radius: 9999px; display: inline-block;
+        margin-right: 8px;
+      }
+      .status-dot.ok { background: var(--primary); box-shadow: 0 0 8px var(--primary); }
+      .status-dot.warn { background: var(--amber); box-shadow: 0 0 8px var(--amber); }
+      .status-dot.err { background: var(--red); box-shadow: 0 0 8px var(--red); }
+      .meta { color: var(--fg-muted); font-size: 12px; margin-top: 8px; }
+      .form-row { display: flex; gap: 8px; align-items: center; max-width: 540px; }
+      .input {
+        flex: 1;
+        background: var(--surface);
+        border: 1px solid var(--border-strong);
+        color: var(--foreground);
+        padding: 0 12px;
+        height: 32px;
+        border-radius: var(--radius);
+        font-family: inherit;
+        font-size: 13px;
+        caret-color: var(--primary);
+      }
+      .input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(0, 210, 106, 0.15); }
+      .ascii-rule {
+        color: var(--fg-subtle);
+        white-space: nowrap;
+        overflow: hidden;
+        font-size: 12px;
+        margin: 24px 0;
+      }
+      /* ds-switcher */
+      .ds-switcher {
+        position: sticky; top: 0; z-index: 50;
+        background: rgba(10, 10, 10, 0.85);
+        border-bottom: 1px solid var(--border);
+        backdrop-filter: blur(8px);
+      }
+      .ds-switcher__inner {
+        max-width: 1180px; margin: 0 auto; padding: 0 24px;
+        height: 56px; display: flex; justify-content: space-between; align-items: center;
+        gap: 16px; overflow-x: auto;
+      }
+      .ds-switcher__brand {
+        font-size: 12px; font-weight: 600; color: var(--primary);
+        white-space: nowrap;
+      }
+      .ds-switcher__brand::before { content: "$ "; color: var(--fg-muted); }
+      .ds-switcher__links { display: flex; gap: 4px; }
+      .ds-switcher__links a {
+        font-family: inherit; font-size: 12px; font-weight: 500;
+        color: var(--fg-muted); text-decoration: none;
+        padding: 6px 10px; border-radius: var(--radius);
+        white-space: nowrap;
+        transition: color 0.12s, background 0.12s;
+      }
+      .ds-switcher__links a:hover { color: var(--foreground); background: var(--surface); }
+      .ds-switcher__links a.is-active {
+        background: var(--primary); color: var(--on-primary);
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="ds-switcher" aria-label="Design system switcher">
+      <div class="ds-switcher__inner">
+        <span class="ds-switcher__brand">design.systems</span>
+        <div class="ds-switcher__links">
+          <a href="../minimal/preview.html">Minimal</a>
+          <a href="../brutal/preview.html">Brutal</a>
+          <a href="../glass/preview.html">Glass</a>
+          <a href="../editorial/preview.html">Editorial</a>
+          <a href="../terminal/preview.html" class="is-active" aria-current="page">Terminal</a>
+          <a href="../playful/preview.html">Playful</a>
+          <a href="../swiss/preview.html">Swiss</a>
+          <a href="../y2k/preview.html">Y2K</a>
+          <a href="../neon/preview.html">Neon</a>
+        </div>
+      </div>
+    </nav>
+    <main>
+      <header class="hero">
+        <span class="eyebrow">terminal-cli · design-system</span>
+        <h1>build for the shell.<span class="cursor"></span></h1>
+        <p>모노스페이스, ANSI 팔레트, 평면 레이어. 개발자가 매일 보는 환경 그대로의 시각 언어. AI 에이전트 UI·로그 뷰어·CLI 래퍼 데모에 즉시 그럴듯합니다.</p>
+        <div class="cta-row">
+          <button class="btn btn-primary">$ run preview</button>
+          <button class="btn btn-ghost">view docs</button>
+          <span class="kbd">⌘K</span>
+        </div>
+      </header>
+
+      <section class="section">
+        <h2>colors</h2>
+        <div class="grid-colors">
+          <div class="swatch"><div class="chip" style="background: var(--background)"></div><div class="name">background</div><div class="hex">#0A0A0A</div></div>
+          <div class="swatch"><div class="chip" style="background: var(--surface)"></div><div class="name">surface</div><div class="hex">#141414</div></div>
+          <div class="swatch"><div class="chip" style="background: var(--surface-raised)"></div><div class="name">surface-raised</div><div class="hex">#1C1C1C</div></div>
+          <div class="swatch"><div class="chip" style="background: var(--primary)"></div><div class="name">primary</div><div class="hex">#00D26A</div></div>
+          <div class="swatch"><div class="chip" style="background: var(--amber)"></div><div class="name">amber</div><div class="hex">#FFB800</div></div>
+          <div class="swatch"><div class="chip" style="background: var(--cyan)"></div><div class="name">cyan</div><div class="hex">#5BCEFA</div></div>
+          <div class="swatch"><div class="chip" style="background: var(--magenta)"></div><div class="name">magenta</div><div class="hex">#FF79C6</div></div>
+          <div class="swatch"><div class="chip" style="background: var(--red)"></div><div class="name">red</div><div class="hex">#FF6B6B</div></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>typography</h2>
+        <div class="typo-stack">
+          <div class="typo-row"><span class="label">display-lg / 48</span><span style="font-size:48px;line-height:56px;letter-spacing:-0.03em;font-weight:700">build &amp; ship.</span></div>
+          <div class="typo-row"><span class="label">headline-lg / 28</span><span style="font-size:28px;line-height:36px;letter-spacing:-0.02em;font-weight:600">$ deploy --prod</span></div>
+          <div class="typo-row"><span class="label">headline-md / 18</span><span style="font-size:18px;line-height:26px;font-weight:600">로그를 그대로 읽다</span></div>
+          <div class="typo-row"><span class="label">body-md / 14</span><span style="font-size:14px;line-height:22px">function build(opts) { return compile(opts).then(write); }</span></div>
+          <div class="typo-row"><span class="label">kbd / 11</span><span class="kbd">⌃ ⇧ P</span></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>terminal</h2>
+        <div class="terminal-box">
+          <div class="titlebar">
+            <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+            <span class="name">~/projects/hackathon · zsh</span>
+          </div>
+          <div class="body">
+            <div><span class="prompt">$</span> npm run dev</div>
+            <div class="out">  <span class="info">▸</span> next 15.0.3 (turbo)</div>
+            <div class="out">  <span class="info">▸</span> Local: http://localhost:3000</div>
+            <div class="out">  <span class="ok">✓</span> Ready in 482ms</div>
+            <div class="out">  <span class="warn">⚠</span> 2 packages out of date</div>
+            <div class="out">  <span class="err">✗</span> ESLint warning · prefer-const (line 24)</div>
+            <div><span class="prompt">$</span> deploy --prod<span style="display:inline-block;width:8px;height:14px;background:var(--primary);vertical-align:-2px;margin-left:6px;animation:blink 1s step-end infinite"></span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>cards · status</h2>
+        <div class="grid-cards">
+          <div class="card">
+            <div class="row"><div class="title"><span class="status-dot ok"></span>api.gateway</div><span class="kbd">200</span></div>
+            <div class="meta">ok · 42ms · region=icn</div>
+          </div>
+          <div class="card">
+            <div class="row"><div class="title"><span class="status-dot warn"></span>worker.queue</div><span class="kbd">degraded</span></div>
+            <div class="meta">latency p99 spiked at 13:42</div>
+          </div>
+          <div class="card">
+            <div class="row"><div class="title"><span class="status-dot err"></span>db.replica-2</div><span class="kbd">down</span></div>
+            <div class="meta">connection refused · last seen 2m ago</div>
+          </div>
+        </div>
+      </section>
+
+      <div class="ascii-rule">─────────────────────────────── form ───────────────────────────────</div>
+
+      <section class="section">
+        <h2>input</h2>
+        <div class="form-row">
+          <span class="prompt" style="color:var(--primary)">$</span>
+          <input class="input" placeholder="type a command…" value="claude --help" />
+          <button class="btn btn-primary">↵ run</button>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

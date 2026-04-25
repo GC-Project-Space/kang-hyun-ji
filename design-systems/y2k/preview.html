@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Y2K Aqua · Design System Preview</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --background: #e0eeff;
+        --background-deep: #a8cfff;
+        --surface: #ffffff;
+        --foreground: #0b2a52;
+        --fg-muted: #3f5a85;
+        --fg-subtle: #7a8fb3;
+        --primary: #1976ff;
+        --on-primary: #ffffff;
+        --aqua: #00c8ff;
+        --candy-pink: #ff5bbf;
+        --candy-lime: #a8ff60;
+        --candy-orange: #ffaa3d;
+        --chrome-light: #f0f4f8;
+        --chrome-dark: #b6c2d0;
+        --radius-sm: 6px;
+        --radius: 12px;
+        --radius-md: 18px;
+        --radius-lg: 24px;
+        --radius-xl: 32px;
+      }
+      * { box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        color: var(--foreground);
+        font-family: Inter, "Helvetica Neue", Helvetica, Arial, sans-serif;
+        font-size: 14px;
+        line-height: 22px;
+        -webkit-font-smoothing: antialiased;
+        background:
+          radial-gradient(ellipse 120% 60% at 50% -10%, #ffffff 0%, transparent 60%),
+          radial-gradient(ellipse 80% 50% at 20% 30%, rgba(0, 200, 255, 0.35) 0%, transparent 60%),
+          radial-gradient(ellipse 90% 60% at 80% 80%, rgba(168, 207, 255, 0.6) 0%, transparent 60%),
+          linear-gradient(180deg, #e0eeff 0%, #a8cfff 100%);
+        background-attachment: fixed;
+        min-height: 100vh;
+      }
+      main { max-width: 1180px; margin: 0 auto; padding: 56px 28px 120px; }
+      header.hero {
+        text-align: center;
+        padding: 56px 0 80px;
+      }
+      .badge-jelly {
+        display: inline-flex; align-items: center; gap: 6px;
+        background: linear-gradient(180deg, #FF92D6 0%, #FF5BBF 50%, #E63CA0 50.1%, #FF5BBF 100%);
+        color: white;
+        font-weight: 700; font-size: 11px;
+        text-transform: uppercase; letter-spacing: 0.06em;
+        padding: 6px 14px;
+        border-radius: 9999px;
+        box-shadow:
+          0 4px 12px -2px rgba(255, 91, 191, 0.45),
+          inset 0 1px 0 rgba(255, 255, 255, 0.6);
+        text-shadow: 0 -1px 0 rgba(120, 0, 60, 0.3);
+      }
+      header.hero h1 {
+        font-size: 72px;
+        line-height: 76px;
+        font-weight: 700;
+        letter-spacing: -0.025em;
+        margin: 28px 0 20px;
+        text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6);
+      }
+      header.hero h1 .gloss {
+        background: linear-gradient(180deg, #6BB6FF 0%, #1976FF 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      header.hero p {
+        max-width: 600px;
+        margin: 0 auto 32px;
+        font-size: 17px;
+        line-height: 26px;
+        color: var(--fg-muted);
+      }
+      .cta-row { display: inline-flex; gap: 12px; align-items: center; flex-wrap: wrap; justify-content: center; }
+      .btn {
+        height: 42px;
+        padding: 0 24px;
+        border-radius: 9999px;
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        border: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: filter 0.15s, transform 0.1s;
+      }
+      .btn:active { transform: translateY(1px); }
+      .btn-aqua {
+        background: linear-gradient(180deg, #6BB6FF 0%, #1976FF 50%, #0E54CC 50.1%, #1976FF 100%);
+        color: white;
+        text-shadow: 0 -1px 0 rgba(0, 30, 80, 0.4);
+        box-shadow:
+          0 4px 12px -2px rgba(25, 118, 255, 0.5),
+          inset 0 1px 0 rgba(255, 255, 255, 0.6),
+          inset 0 -2px 4px rgba(0, 50, 150, 0.25);
+      }
+      .btn-aqua:hover { filter: brightness(1.1); }
+      .btn-chrome {
+        background: linear-gradient(180deg, #FCFDFE 0%, #E5EAF0 50%, #C8D2DC 50.1%, #DEE5ED 100%);
+        color: var(--foreground);
+        border: 1px solid rgba(0, 30, 80, 0.18);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.9),
+          inset 0 -1px 0 rgba(0, 0, 0, 0.08),
+          0 1px 3px rgba(0, 30, 80, 0.18);
+      }
+      .btn-chrome:hover { background: linear-gradient(180deg, #ffffff 0%, #ECF0F5 50%, #D2DBE6 50.1%, #E5EBF1 100%); }
+      .section { margin-bottom: 80px; }
+      .section h2 {
+        font-size: 32px; line-height: 38px;
+        font-weight: 700; letter-spacing: -0.02em;
+        margin: 0 0 28px;
+        text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
+      }
+      .glass-card {
+        background: linear-gradient(180deg, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.55) 100%);
+        border-radius: var(--radius-lg);
+        padding: 32px;
+        border: 1px solid rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        box-shadow:
+          0 12px 32px -12px rgba(0, 50, 150, 0.25),
+          inset 0 1px 0 rgba(255, 255, 255, 0.85);
+        position: relative;
+        overflow: hidden;
+      }
+      .glass-card::before {
+        content: ""; position: absolute; left: 0; right: 0; top: 0; height: 50%;
+        background: linear-gradient(180deg, rgba(255,255,255,0.65), transparent);
+        border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+        pointer-events: none;
+      }
+      .glass-card > * { position: relative; }
+      .grid-colors { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px; }
+      .swatch {
+        background: linear-gradient(180deg, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0.55) 100%);
+        border-radius: var(--radius);
+        padding: 18px;
+        border: 1px solid rgba(255, 255, 255, 0.8);
+        box-shadow: 0 6px 16px -8px rgba(0, 50, 150, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      }
+      .swatch .chip {
+        height: 76px; border-radius: var(--radius-sm); margin-bottom: 12px;
+        position: relative;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), inset 0 -2px 4px rgba(0, 0, 0, 0.1);
+      }
+      .swatch .chip::after {
+        content: ""; position: absolute; left: 0; right: 0; top: 0; height: 50%;
+        background: linear-gradient(180deg, rgba(255,255,255,0.5), transparent);
+        border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+      }
+      .swatch .name { font-weight: 700; font-size: 13px; }
+      .swatch .hex { color: var(--fg-muted); font-size: 11px; margin-top: 2px; font-weight: 500; }
+      .typo-stack { display: flex; flex-direction: column; gap: 22px; }
+      .typo-row {
+        display: grid;
+        grid-template-columns: 160px 1fr;
+        gap: 24px;
+        align-items: baseline;
+        padding-bottom: 22px;
+        border-bottom: 1px solid rgba(11, 42, 82, 0.12);
+      }
+      .typo-row .label {
+        font-size: 11px; font-weight: 700;
+        text-transform: uppercase; letter-spacing: 0.06em;
+        color: var(--fg-muted);
+      }
+      .grid-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+      .feature-card {
+        background: linear-gradient(180deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.7) 100%);
+        border-radius: var(--radius-lg);
+        padding: 28px;
+        border: 1px solid rgba(255, 255, 255, 0.8);
+        box-shadow:
+          0 12px 32px -12px rgba(0, 50, 150, 0.25),
+          inset 0 1px 0 rgba(255, 255, 255, 0.9);
+        position: relative;
+        overflow: hidden;
+      }
+      .feature-card::before {
+        content: ""; position: absolute; inset: 0 0 50% 0;
+        background: linear-gradient(180deg, rgba(255,255,255,0.55), transparent);
+        pointer-events: none;
+      }
+      .feature-card > * { position: relative; }
+      .feature-card .icon {
+        width: 52px; height: 52px; border-radius: var(--radius);
+        display: flex; align-items: center; justify-content: center;
+        font-size: 26px; margin-bottom: 16px;
+        box-shadow: inset 0 1px 0 rgba(255,255,255,0.8), 0 4px 10px -2px rgba(0, 50, 150, 0.3);
+      }
+      .feature-card.aqua .icon {
+        background: linear-gradient(180deg, #6BB6FF 0%, #1976FF 50%, #0E54CC 50.1%, #1976FF 100%);
+      }
+      .feature-card.pink .icon {
+        background: linear-gradient(180deg, #FF92D6 0%, #FF5BBF 50%, #E63CA0 50.1%, #FF5BBF 100%);
+      }
+      .feature-card.lime .icon {
+        background: linear-gradient(180deg, #C9FF8C 0%, #A8FF60 50%, #82E040 50.1%, #A8FF60 100%);
+      }
+      .feature-card h3 { margin: 0 0 8px; font-size: 20px; font-weight: 700; }
+      .feature-card p { margin: 0; font-size: 14px; color: var(--fg-muted); line-height: 22px; }
+      .jelly-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+      .jelly {
+        height: 36px; padding: 0 18px;
+        border-radius: 9999px;
+        font-weight: 700; font-size: 12px;
+        text-transform: uppercase; letter-spacing: 0.05em;
+        color: white;
+        text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.25);
+        display: inline-flex; align-items: center;
+        box-shadow: inset 0 1px 0 rgba(255,255,255,0.6), 0 4px 10px -2px rgba(0, 30, 80, 0.25);
+      }
+      .jelly.aqua { background: linear-gradient(180deg, #6BB6FF 0%, #1976FF 50%, #0E54CC 50.1%, #1976FF 100%); }
+      .jelly.pink { background: linear-gradient(180deg, #FF92D6 0%, #FF5BBF 50%, #E63CA0 50.1%, #FF5BBF 100%); }
+      .jelly.lime { background: linear-gradient(180deg, #C9FF8C 0%, #A8FF60 50%, #82E040 50.1%, #A8FF60 100%); color: #1a3300; text-shadow: 0 1px 0 rgba(255,255,255,0.4); }
+      .jelly.orange { background: linear-gradient(180deg, #FFD080 0%, #FFAA3D 50%, #DD8810 50.1%, #FFAA3D 100%); }
+      .form-card {
+        max-width: 580px;
+      }
+      .input {
+        width: 100%; height: 38px; padding: 0 14px;
+        border-radius: 9999px;
+        border: 1px solid rgba(0, 30, 80, 0.18);
+        background: linear-gradient(180deg, #ffffff 0%, #F4F8FC 100%);
+        font-family: inherit; font-size: 13px;
+        color: var(--foreground);
+        box-shadow: inset 0 1px 2px rgba(0, 30, 80, 0.08), inset 0 1px 0 rgba(255,255,255,0.9);
+      }
+      .input:focus {
+        outline: none; border-color: var(--primary);
+        box-shadow: inset 0 1px 2px rgba(0, 30, 80, 0.08), 0 0 0 4px rgba(25, 118, 255, 0.2);
+      }
+      .field-group { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+      .field-group label { font-weight: 600; font-size: 12px; }
+      /* ds-switcher */
+      .ds-switcher {
+        position: sticky; top: 0; z-index: 50;
+        background: linear-gradient(180deg, rgba(255,255,255,0.85) 0%, rgba(224, 238, 255, 0.65) 100%);
+        border-bottom: 1px solid rgba(0, 30, 80, 0.15);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        box-shadow: inset 0 1px 0 rgba(255,255,255,0.8);
+      }
+      .ds-switcher__inner {
+        max-width: 1180px; margin: 0 auto; padding: 0 28px;
+        height: 56px; display: flex; justify-content: space-between; align-items: center;
+        gap: 16px; overflow-x: auto;
+      }
+      .ds-switcher__brand {
+        font-weight: 700; font-size: 14px;
+        color: var(--foreground);
+        white-space: nowrap;
+        text-shadow: 0 1px 0 rgba(255,255,255,0.6);
+      }
+      .ds-switcher__brand::before {
+        content: "◉"; color: var(--primary); margin-right: 6px;
+      }
+      .ds-switcher__links { display: flex; gap: 4px; }
+      .ds-switcher__links a {
+        font-family: inherit; font-size: 12px; font-weight: 600;
+        color: var(--fg-muted); text-decoration: none;
+        padding: 6px 14px; border-radius: 9999px;
+        white-space: nowrap;
+        transition: all 0.15s;
+      }
+      .ds-switcher__links a:hover {
+        background: linear-gradient(180deg, rgba(255,255,255,0.7), rgba(255,255,255,0.4));
+        color: var(--foreground);
+      }
+      .ds-switcher__links a.is-active {
+        background: linear-gradient(180deg, #6BB6FF 0%, #1976FF 50%, #0E54CC 50.1%, #1976FF 100%);
+        color: white;
+        text-shadow: 0 -1px 0 rgba(0, 30, 80, 0.4);
+        box-shadow: inset 0 1px 0 rgba(255,255,255,0.5), 0 2px 6px -1px rgba(25, 118, 255, 0.4);
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="ds-switcher" aria-label="Design system switcher">
+      <div class="ds-switcher__inner">
+        <span class="ds-switcher__brand">aqua.ds</span>
+        <div class="ds-switcher__links">
+          <a href="../minimal/preview.html">Minimal</a>
+          <a href="../brutal/preview.html">Brutal</a>
+          <a href="../glass/preview.html">Glass</a>
+          <a href="../editorial/preview.html">Editorial</a>
+          <a href="../terminal/preview.html">Terminal</a>
+          <a href="../playful/preview.html">Playful</a>
+          <a href="../swiss/preview.html">Swiss</a>
+          <a href="../y2k/preview.html" class="is-active" aria-current="page">Y2K</a>
+          <a href="../neon/preview.html">Neon</a>
+        </div>
+      </div>
+    </nav>
+    <main>
+      <header class="hero">
+        <span class="badge-jelly">✦ Y2K Edition · 2026</span>
+        <h1>광택 있는 인터페이스의 <span class="gloss">귀환.</span></h1>
+        <p>2002년의 Aqua, 2024년의 nostalgia. 라디얼 그라디언트와 jelly 버튼, 크롬 베벨이 만들어내는 다정한 미래주의.</p>
+        <div class="cta-row">
+          <button class="btn btn-aqua">Get the system</button>
+          <button class="btn btn-chrome">Watch the demo</button>
+        </div>
+      </header>
+
+      <section class="section">
+        <h2>Colors</h2>
+        <div class="glass-card">
+          <div class="grid-colors">
+            <div class="swatch"><div class="chip" style="background: linear-gradient(180deg, #6BB6FF, #1976FF)"></div><div class="name">primary</div><div class="hex">#1976FF</div></div>
+            <div class="swatch"><div class="chip" style="background: var(--aqua)"></div><div class="name">aqua</div><div class="hex">#00C8FF</div></div>
+            <div class="swatch"><div class="chip" style="background: var(--candy-pink)"></div><div class="name">candy-pink</div><div class="hex">#FF5BBF</div></div>
+            <div class="swatch"><div class="chip" style="background: var(--candy-lime)"></div><div class="name">candy-lime</div><div class="hex">#A8FF60</div></div>
+            <div class="swatch"><div class="chip" style="background: var(--candy-orange)"></div><div class="name">candy-orange</div><div class="hex">#FFAA3D</div></div>
+            <div class="swatch"><div class="chip" style="background: linear-gradient(180deg, #FCFDFE, #C8D2DC)"></div><div class="name">chrome</div><div class="hex">silver</div></div>
+            <div class="swatch"><div class="chip" style="background: var(--background-deep)"></div><div class="name">background</div><div class="hex">#A8CFFF</div></div>
+            <div class="swatch"><div class="chip" style="background: var(--foreground)"></div><div class="name">foreground</div><div class="hex">#0B2A52</div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Typography</h2>
+        <div class="glass-card">
+          <div class="typo-stack">
+            <div class="typo-row"><span class="label">display / 64</span><span style="font-size:64px;line-height:70px;font-weight:700;letter-spacing:-0.025em;text-shadow:0 1px 0 rgba(255,255,255,0.5)">Think different.</span></div>
+            <div class="typo-row"><span class="label">headline / 32</span><span style="font-size:32px;line-height:38px;font-weight:600">광택은 디테일이 만든다</span></div>
+            <div class="typo-row"><span class="label">headline / 22</span><span style="font-size:22px;line-height:28px;font-weight:600">Frutiger Aero, 다시 보다</span></div>
+            <div class="typo-row"><span class="label">body / 16</span><span style="font-size:16px;line-height:24px">2000년대의 OS 인터페이스는 햇빛을 가정했다.</span></div>
+            <div class="typo-row"><span class="label">label / 12</span><span style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--fg-muted)">SECTION · LABEL · 2026</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Feature cards</h2>
+        <div class="grid-cards">
+          <div class="feature-card aqua">
+            <div class="icon">💧</div>
+            <h3>Aqua revival</h3>
+            <p>한 번에 2000년대로 데려가는 라디얼 배경과 글로시 카드.</p>
+          </div>
+          <div class="feature-card pink">
+            <div class="icon">✨</div>
+            <h3>Jelly buttons</h3>
+            <p>핑크·라임·오렌지 캔디 컬러로 구성된 버튼 패밀리.</p>
+          </div>
+          <div class="feature-card lime">
+            <div class="icon">🌿</div>
+            <h3>Frutiger Aero</h3>
+            <p>자연 모티프와 광택을 동시에 — 2000년대 디자인의 부활.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Jelly badges</h2>
+        <div class="glass-card">
+          <div class="jelly-row">
+            <span class="jelly aqua">PRO</span>
+            <span class="jelly pink">NEW</span>
+            <span class="jelly lime">FREE</span>
+            <span class="jelly orange">HOT</span>
+            <span class="jelly aqua">DOWNLOAD</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Subscribe</h2>
+        <div class="glass-card form-card">
+          <h3 style="margin: 0 0 6px; font-size: 22px; font-weight: 700;">Stay glossy</h3>
+          <p style="margin: 0 0 20px; color: var(--fg-muted);">Aqua 부활 컬렉션 소식을 메일로.</p>
+          <div class="field-group"><label>이름</label><input class="input" placeholder="Steve" /></div>
+          <div class="field-group"><label>Email</label><input class="input" placeholder="you@aqua.app" /></div>
+          <div class="cta-row" style="display: flex; gap: 10px; margin-top: 8px;">
+            <button class="btn btn-aqua">Subscribe</button>
+            <button class="btn btn-chrome">Maybe later</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

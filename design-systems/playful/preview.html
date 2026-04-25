@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Playful Pastel · Design System Preview</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --background: #fff9f0;
+        --surface: #ffffff;
+        --surface-soft: #fff1e6;
+        --surface-cool: #eff4ff;
+        --foreground: #2a2d3a;
+        --fg-muted: #6b7286;
+        --fg-subtle: #a4abbe;
+        --border: #f0e6d8;
+        --primary: #5468ff;
+        --on-primary: #ffffff;
+        --pink: #ff6b9d;
+        --peach: #ffb18a;
+        --mint: #7fe0c9;
+        --butter: #ffe07a;
+        --lavender: #c5a8ff;
+        --sky: #7ac9ff;
+        --radius-sm: 8px;
+        --radius: 16px;
+        --radius-md: 20px;
+        --radius-lg: 28px;
+        --radius-xl: 36px;
+        --soft-xs: 0 2px 6px -1px rgba(84, 104, 255, 0.08);
+        --soft-sm: 0 8px 20px -6px rgba(84, 104, 255, 0.18);
+        --soft-md: 0 16px 40px -12px rgba(84, 104, 255, 0.22);
+        --pop: 0 6px 0 0 rgba(42, 45, 58, 0.08);
+      }
+      * { box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        background: var(--background);
+        color: var(--foreground);
+        font-family: Nunito, ui-rounded, system-ui, sans-serif;
+        font-size: 16px;
+        line-height: 26px;
+        font-weight: 500;
+        -webkit-font-smoothing: antialiased;
+      }
+      main { max-width: 1180px; margin: 0 auto; padding: 56px 28px 120px; }
+      header.hero {
+        display: grid;
+        grid-template-columns: 1.2fr 1fr;
+        gap: 48px;
+        align-items: center;
+        padding: 56px 0 80px;
+      }
+      header.hero .badge {
+        display: inline-flex; align-items: center; gap: 8px;
+        background: var(--butter);
+        color: var(--foreground);
+        font-weight: 800;
+        font-size: 12px;
+        letter-spacing: 0.04em;
+        padding: 8px 14px;
+        border-radius: 9999px;
+        box-shadow: var(--pop);
+      }
+      header.hero h1 {
+        font-size: 64px;
+        line-height: 72px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        margin: 24px 0 20px;
+      }
+      header.hero h1 em {
+        font-style: normal;
+        background: linear-gradient(120deg, var(--primary), var(--pink));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      header.hero p {
+        font-size: 18px;
+        line-height: 28px;
+        color: var(--fg-muted);
+        margin: 0 0 32px;
+        max-width: 520px;
+      }
+      .cta-row { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+      .btn {
+        height: 52px;
+        padding: 0 28px;
+        border-radius: 9999px;
+        font-family: inherit;
+        font-size: 16px;
+        font-weight: 800;
+        cursor: pointer;
+        border: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        transition: transform 0.15s, box-shadow 0.15s;
+      }
+      .btn-primary { background: var(--primary); color: var(--on-primary); box-shadow: var(--pop); }
+      .btn-primary:hover { transform: translateY(-2px); box-shadow: var(--soft-md); }
+      .btn-soft { background: var(--surface-soft); color: var(--foreground); font-weight: 700; }
+      .btn-soft:hover { background: var(--butter); }
+      .hero-art {
+        position: relative;
+        height: 360px;
+      }
+      .blob {
+        position: absolute;
+        border-radius: 50% 60% 55% 65% / 60% 50% 60% 55%;
+        animation: float 8s ease-in-out infinite alternate;
+      }
+      .blob.b1 { background: var(--peach); width: 220px; height: 220px; top: 20px; left: 30px; }
+      .blob.b2 { background: var(--mint); width: 160px; height: 160px; top: 100px; right: 20px; animation-delay: -2s; }
+      .blob.b3 { background: var(--lavender); width: 140px; height: 140px; bottom: 0; left: 110px; animation-delay: -4s; }
+      .blob.b4 { background: var(--sky); width: 110px; height: 110px; top: 0; right: 120px; animation-delay: -3s; opacity: 0.85; }
+      .blob.emoji {
+        background: var(--surface);
+        width: 96px; height: 96px;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 48px; box-shadow: var(--soft-md);
+        top: 130px; left: 180px;
+        animation: float 5s ease-in-out infinite alternate;
+      }
+      @keyframes float {
+        from { transform: translateY(0) rotate(-2deg); }
+        to { transform: translateY(-14px) rotate(3deg); }
+      }
+      .section { margin-bottom: 80px; }
+      .section h2 {
+        font-size: 32px; line-height: 40px; font-weight: 800;
+        letter-spacing: -0.015em; margin: 0 0 28px;
+      }
+      .grid-colors { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 16px; }
+      .swatch {
+        background: var(--surface);
+        border: 2px solid var(--border);
+        border-radius: var(--radius-md);
+        padding: 16px;
+        box-shadow: var(--soft-xs);
+      }
+      .swatch .chip {
+        height: 88px; border-radius: var(--radius-sm); margin-bottom: 12px;
+      }
+      .swatch .name { font-weight: 700; font-size: 14px; }
+      .swatch .hex { color: var(--fg-muted); font-size: 12px; font-weight: 600; margin-top: 2px; }
+      .typo-stack { display: flex; flex-direction: column; gap: 24px; }
+      .typo-row {
+        display: grid;
+        grid-template-columns: 160px 1fr;
+        gap: 24px;
+        align-items: baseline;
+        padding-bottom: 24px;
+        border-bottom: 2px dashed var(--border);
+      }
+      .typo-row .label {
+        font-size: 12px; font-weight: 800;
+        color: var(--fg-subtle); text-transform: uppercase; letter-spacing: 0.06em;
+      }
+      .grid-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+      .card {
+        background: var(--surface);
+        border: 2px solid var(--border);
+        border-radius: var(--radius-lg);
+        padding: 24px;
+        box-shadow: var(--soft-sm);
+        transition: transform 0.2s, box-shadow 0.2s;
+      }
+      .card:hover { transform: translateY(-4px); box-shadow: var(--soft-md); }
+      .card.peach { background: var(--peach); border-color: transparent; color: var(--foreground); }
+      .card.mint { background: var(--mint); border-color: transparent; }
+      .card.butter { background: var(--butter); border-color: transparent; }
+      .card .emoji { font-size: 36px; margin-bottom: 12px; }
+      .card h3 { margin: 0 0 8px; font-size: 20px; font-weight: 800; }
+      .card p { margin: 0; font-size: 14px; color: var(--fg-muted); }
+      .card.peach p, .card.mint p, .card.butter p { color: rgba(42, 45, 58, 0.75); }
+      .chips-row { display: flex; gap: 10px; flex-wrap: wrap; }
+      .chip-r {
+        background: var(--surface-soft);
+        border: 2px solid var(--border);
+        border-radius: 9999px;
+        padding: 8px 16px;
+        font-weight: 700;
+        font-size: 13px;
+        cursor: pointer;
+        transition: background 0.15s, border-color 0.15s;
+      }
+      .chip-r:hover { background: var(--butter); border-color: var(--peach); }
+      .chip-r.is-selected { background: var(--primary); color: white; border-color: var(--primary); }
+      .avatars { display: flex; }
+      .avatar {
+        width: 56px; height: 56px; border-radius: 9999px;
+        border: 4px solid var(--surface);
+        display: flex; align-items: center; justify-content: center;
+        font-weight: 800; color: white; font-size: 18px;
+        box-shadow: var(--soft-xs);
+      }
+      .avatar + .avatar { margin-left: -16px; }
+      .a1 { background: var(--pink); }
+      .a2 { background: var(--mint); }
+      .a3 { background: var(--lavender); }
+      .a4 { background: var(--peach); }
+      .a5 { background: var(--surface); color: var(--fg-muted); border: 2px dashed var(--border); }
+      .form-card {
+        background: var(--surface);
+        border: 2px solid var(--border);
+        border-radius: var(--radius-lg);
+        padding: 28px;
+        box-shadow: var(--soft-sm);
+        max-width: 560px;
+      }
+      .form-card h3 { margin: 0 0 6px; font-size: 22px; font-weight: 800; }
+      .form-card p { margin: 0 0 20px; color: var(--fg-muted); font-size: 14px; }
+      .input {
+        width: 100%; height: 52px; padding: 0 18px;
+        border-radius: var(--radius);
+        border: 2px solid var(--border);
+        background: var(--surface);
+        font-family: inherit; font-size: 15px; font-weight: 600;
+        color: var(--foreground);
+      }
+      .input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 4px rgba(84, 104, 255, 0.15); }
+      .field-group { display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px; }
+      .field-group label { font-weight: 700; font-size: 13px; }
+      /* ds-switcher */
+      .ds-switcher {
+        position: sticky; top: 0; z-index: 50;
+        background: rgba(255, 249, 240, 0.92);
+        border-bottom: 2px solid var(--border);
+        backdrop-filter: blur(10px);
+      }
+      .ds-switcher__inner {
+        max-width: 1180px; margin: 0 auto; padding: 0 28px;
+        height: 60px; display: flex; justify-content: space-between; align-items: center;
+        gap: 16px; overflow-x: auto;
+      }
+      .ds-switcher__brand {
+        font-weight: 900; font-size: 15px; color: var(--foreground);
+        white-space: nowrap; display: inline-flex; align-items: center; gap: 6px;
+      }
+      .ds-switcher__brand::before { content: "🎨"; }
+      .ds-switcher__links { display: flex; gap: 4px; }
+      .ds-switcher__links a {
+        font-family: inherit; font-size: 13px; font-weight: 700;
+        color: var(--fg-muted); text-decoration: none;
+        padding: 8px 14px; border-radius: 9999px;
+        white-space: nowrap;
+        transition: color 0.15s, background 0.15s;
+      }
+      .ds-switcher__links a:hover { background: var(--surface-soft); color: var(--foreground); }
+      .ds-switcher__links a.is-active {
+        background: var(--primary); color: white; box-shadow: var(--pop);
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="ds-switcher" aria-label="Design system switcher">
+      <div class="ds-switcher__inner">
+        <span class="ds-switcher__brand">design.systems</span>
+        <div class="ds-switcher__links">
+          <a href="../minimal/preview.html">Minimal</a>
+          <a href="../brutal/preview.html">Brutal</a>
+          <a href="../glass/preview.html">Glass</a>
+          <a href="../editorial/preview.html">Editorial</a>
+          <a href="../terminal/preview.html">Terminal</a>
+          <a href="../playful/preview.html" class="is-active" aria-current="page">Playful</a>
+          <a href="../swiss/preview.html">Swiss</a>
+          <a href="../y2k/preview.html">Y2K</a>
+          <a href="../neon/preview.html">Neon</a>
+        </div>
+      </div>
+    </nav>
+    <main>
+      <header class="hero">
+        <div>
+          <span class="badge">✨ NEW · Hackathon Edition</span>
+          <h1>매일 아침이 <em>말랑한</em> 인터페이스.</h1>
+          <p>둥근 코너, 다정한 파스텔, 살짝 떠 있는 카드. 학습·소셜·소비자 앱이 한순간에 친근해지는 시각 언어입니다.</p>
+          <div class="cta-row">
+            <button class="btn btn-primary">🚀 시작하기</button>
+            <button class="btn btn-soft">데모 보기</button>
+          </div>
+        </div>
+        <div class="hero-art">
+          <div class="blob b1"></div>
+          <div class="blob b2"></div>
+          <div class="blob b3"></div>
+          <div class="blob b4"></div>
+          <div class="blob emoji">🌱</div>
+        </div>
+      </header>
+
+      <section class="section">
+        <h2>Colors</h2>
+        <div class="grid-colors">
+          <div class="swatch"><div class="chip" style="background: var(--primary)"></div><div class="name">primary</div><div class="hex">#5468FF</div></div>
+          <div class="swatch"><div class="chip" style="background: var(--pink)"></div><div class="name">pink</div><div class="hex">#FF6B9D</div></div>
+          <div class="swatch"><div class="chip" style="background: var(--peach)"></div><div class="name">peach</div><div class="hex">#FFB18A</div></div>
+          <div class="swatch"><div class="chip" style="background: var(--mint)"></div><div class="name">mint</div><div class="hex">#7FE0C9</div></div>
+          <div class="swatch"><div class="chip" style="background: var(--butter)"></div><div class="name">butter</div><div class="hex">#FFE07A</div></div>
+          <div class="swatch"><div class="chip" style="background: var(--lavender)"></div><div class="name">lavender</div><div class="hex">#C5A8FF</div></div>
+          <div class="swatch"><div class="chip" style="background: var(--sky)"></div><div class="name">sky</div><div class="hex">#7AC9FF</div></div>
+          <div class="swatch"><div class="chip" style="background: var(--surface-soft)"></div><div class="name">surface-soft</div><div class="hex">#FFF1E6</div></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Typography</h2>
+        <div class="typo-stack">
+          <div class="typo-row"><span class="label">display-lg / 64</span><span style="font-size:64px;line-height:72px;font-weight:800;letter-spacing:-0.02em">함께 자라요 🌱</span></div>
+          <div class="typo-row"><span class="label">headline-lg / 32</span><span style="font-size:32px;line-height:40px;font-weight:700">오늘도 한 걸음만</span></div>
+          <div class="typo-row"><span class="label">headline-md / 22</span><span style="font-size:22px;line-height:30px;font-weight:700">친구와 함께 도전해 보세요</span></div>
+          <div class="typo-row"><span class="label">body-lg / 16</span><span style="font-size:16px;line-height:26px">매일의 작은 성취가 모여 큰 변화를 만듭니다.</span></div>
+          <div class="typo-row"><span class="label">label / 12</span><span style="font-size:12px;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;color:var(--fg-muted)">DAILY · STREAK · 12</span></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Cards</h2>
+        <div class="grid-cards">
+          <div class="card peach"><div class="emoji">🎯</div><h3>오늘의 목표</h3><p>5분만 투자해서 작은 챌린지를 완료해 보세요.</p></div>
+          <div class="card mint"><div class="emoji">🌿</div><h3>새 친구 발견</h3><p>비슷한 관심사를 가진 사람들이 모여 있어요.</p></div>
+          <div class="card butter"><div class="emoji">📚</div><h3>오늘의 학습</h3><p>한 챕터를 다 읽으면 새로운 뱃지를 받아요.</p></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Reactions · Avatars</h2>
+        <div style="display:flex;gap:48px;flex-wrap:wrap;align-items:center">
+          <div class="chips-row">
+            <span class="chip-r">🎉 좋아요</span>
+            <span class="chip-r is-selected">🔥 인상적</span>
+            <span class="chip-r">💡 도움됨</span>
+            <span class="chip-r">😂 웃겨요</span>
+            <span class="chip-r">❤️ 사랑해요</span>
+          </div>
+          <div class="avatars">
+            <div class="avatar a1">민</div>
+            <div class="avatar a2">은</div>
+            <div class="avatar a3">진</div>
+            <div class="avatar a4">호</div>
+            <div class="avatar a5">+12</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Subscribe</h2>
+        <div class="form-card">
+          <h3>주간 응원 메일 받기 💌</h3>
+          <p>월요일 아침마다 작은 도전 한 가지를 보내드려요.</p>
+          <div class="field-group">
+            <label>이름</label>
+            <input class="input" placeholder="홍길동" />
+          </div>
+          <div class="field-group">
+            <label>이메일</label>
+            <input class="input" placeholder="you@playful.app" />
+          </div>
+          <button class="btn btn-primary" style="width:100%;justify-content:center">✨ 구독하기</button>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

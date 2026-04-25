@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Neo Brutal · Design System Preview</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --background: #fff8d6;
+        --surface: #ffffff;
+        --surface-alt: #f5f1e0;
+        --ink: #000000;
+        --ink-muted: #4a4a4a;
+        --primary: #ff5c8a;
+        --yellow: #ffe27a;
+        --lime: #b8e85a;
+        --cyan: #5bdffd;
+        --red: #ff4d4d;
+        --blue: #4c7eff;
+        --border: 3px solid #000000;
+        --hard-xs: 2px 2px 0 0 #000000;
+        --hard-sm: 4px 4px 0 0 #000000;
+        --hard-md: 6px 6px 0 0 #000000;
+        --hard-lg: 10px 10px 0 0 #000000;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        background: var(--background);
+        color: var(--ink);
+        font-family: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+        font-size: 16px;
+        line-height: 24px;
+        font-weight: 500;
+      }
+      main {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 48px 32px 96px;
+      }
+      header.hero {
+        padding: 48px;
+        background: var(--surface);
+        border: var(--border);
+        box-shadow: var(--hard-lg);
+        margin-bottom: 64px;
+      }
+      header.hero .eyebrow {
+        display: inline-block;
+        background: var(--lime);
+        border: var(--border);
+        padding: 4px 10px;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        margin-bottom: 20px;
+      }
+      header.hero h1 {
+        font-size: 88px;
+        line-height: 88px;
+        letter-spacing: -0.03em;
+        font-weight: 800;
+        margin: 0 0 16px;
+        max-width: 900px;
+      }
+      header.hero p {
+        font-size: 20px;
+        line-height: 30px;
+        max-width: 700px;
+        margin: 0 0 24px;
+      }
+      .cta-row {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+      section {
+        margin-bottom: 64px;
+      }
+      h2 {
+        font-size: 40px;
+        line-height: 44px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        margin: 0 0 24px;
+        display: inline-block;
+        background: var(--yellow);
+        border: var(--border);
+        padding: 4px 16px;
+      }
+      h3 {
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        margin: 0 0 16px;
+      }
+      .btn {
+        height: 48px;
+        padding: 0 20px;
+        border: var(--border);
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        cursor: pointer;
+        box-shadow: var(--hard-sm);
+        transition: transform 80ms ease, box-shadow 80ms ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .btn:hover {
+        transform: translate(2px, 2px);
+        box-shadow: var(--hard-xs);
+      }
+      .btn:active {
+        transform: translate(4px, 4px);
+        box-shadow: 0 0 0 0 #000;
+      }
+      .btn-primary {
+        background: var(--yellow);
+        color: var(--ink);
+      }
+      .btn-secondary {
+        background: var(--surface);
+        color: var(--ink);
+      }
+      .btn-danger {
+        background: var(--red);
+        color: var(--ink);
+      }
+      .btn-cyan {
+        background: var(--cyan);
+        color: var(--ink);
+      }
+      .btn-pink {
+        background: var(--primary);
+        color: var(--ink);
+      }
+      .swatch-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+        gap: 20px;
+      }
+      .swatch {
+        border: var(--border);
+        box-shadow: var(--hard-sm);
+        background: var(--surface);
+      }
+      .swatch .chip {
+        height: 100px;
+        border-bottom: var(--border);
+      }
+      .swatch .meta {
+        padding: 12px 14px;
+        display: flex;
+        justify-content: space-between;
+        font-size: 14px;
+      }
+      .swatch .name {
+        font-weight: 700;
+      }
+      .swatch .hex {
+        font-family: "JetBrains Mono", ui-monospace, monospace;
+        font-weight: 600;
+      }
+      .type-stack {
+        background: var(--surface);
+        border: var(--border);
+        box-shadow: var(--hard-md);
+        padding: 32px;
+      }
+      .type-row {
+        display: grid;
+        grid-template-columns: 140px 1fr;
+        align-items: baseline;
+        gap: 24px;
+        padding: 16px 0;
+        border-top: var(--border);
+      }
+      .type-row:first-child {
+        border-top: none;
+      }
+      .type-row .label {
+        font-family: "JetBrains Mono", ui-monospace, monospace;
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .card-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 24px;
+      }
+      .card {
+        background: var(--surface);
+        border: var(--border);
+        box-shadow: var(--hard-md);
+        padding: 24px;
+      }
+      .card.pink {
+        background: var(--primary);
+      }
+      .card.cyan {
+        background: var(--cyan);
+      }
+      .card.lime {
+        background: var(--lime);
+      }
+      .card h4 {
+        margin: 0 0 12px;
+        font-size: 24px;
+        font-weight: 800;
+        line-height: 30px;
+      }
+      .card p {
+        margin: 0;
+        font-size: 16px;
+        line-height: 24px;
+      }
+      .card .tag {
+        display: inline-block;
+        background: var(--yellow);
+        border: var(--border);
+        padding: 2px 10px;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        margin-bottom: 16px;
+      }
+      .form-shell {
+        background: var(--surface);
+        border: var(--border);
+        box-shadow: var(--hard-md);
+        padding: 32px;
+        max-width: 480px;
+      }
+      .form-row {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-bottom: 20px;
+      }
+      .form-row label {
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+      .input {
+        height: 52px;
+        padding: 0 16px;
+        border: var(--border);
+        background: var(--surface);
+        color: var(--ink);
+        font-family: inherit;
+        font-size: 16px;
+        font-weight: 500;
+      }
+      .input:focus {
+        outline: none;
+        transform: translate(-2px, -2px);
+        box-shadow: var(--hard-sm);
+      }
+      code {
+        background: var(--surface-alt);
+        padding: 1px 6px;
+        border: 2px solid var(--ink);
+        font-family: "JetBrains Mono", ui-monospace, monospace;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .divider {
+        height: 3px;
+        background: var(--ink);
+        margin: 32px 0;
+      }
+      .ds-switcher {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: var(--background);
+        border-bottom: var(--border);
+      }
+      .ds-switcher__inner {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 0 32px;
+        height: 60px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .ds-switcher__brand {
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 13px;
+        font-weight: 900;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--ink);
+      }
+      .ds-switcher__links {
+        display: flex;
+        gap: 8px;
+      }
+      .ds-switcher__links a {
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 12px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--ink);
+        text-decoration: none;
+        padding: 6px 14px;
+        border: 2px solid transparent;
+        transition: border-color 0.1s;
+      }
+      .ds-switcher__links a:hover {
+        border-color: var(--ink);
+      }
+      .ds-switcher__links a.is-active {
+        background: var(--primary);
+        border-color: var(--ink);
+        box-shadow: var(--hard-xs);
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="ds-switcher" aria-label="Design system switcher">
+      <div class="ds-switcher__inner">
+        <span class="ds-switcher__brand">Design / Systems</span>
+        <div class="ds-switcher__links">
+          <a href="../minimal/preview.html" data-preset="minimal">Minimal</a>
+          <a href="../brutal/preview.html" data-preset="brutal" class="is-active" aria-current="page">Brutal</a>
+          <a href="../glass/preview.html" data-preset="glass">Glass</a>
+          <a href="../editorial/preview.html" data-preset="editorial">Editorial</a>
+        </div>
+      </div>
+    </nav>
+    <main>
+      <header class="hero">
+        <span class="eyebrow">Neo Brutal · Design System</span>
+        <h1>손맛 있는 UI,<br />눈에 박히는 대비.</h1>
+        <p>검정 3px 테두리와 블러 없는 하드 섀도우, 선명한 원색으로 구성된 해커톤 시선 강탈용 프리셋.</p>
+        <div class="cta-row">
+          <button class="btn btn-primary">Ship it now</button>
+          <button class="btn btn-secondary">View docs</button>
+          <button class="btn btn-pink">Star on GitHub</button>
+        </div>
+      </header>
+
+      <section>
+        <h2>Colors</h2>
+        <div class="swatch-grid">
+          <div class="swatch"><div class="chip" style="background:#FFF8D6"></div><div class="meta"><span class="name">background</span><span class="hex">#FFF8D6</span></div></div>
+          <div class="swatch"><div class="chip" style="background:#000000"></div><div class="meta"><span class="name">ink</span><span class="hex">#000000</span></div></div>
+          <div class="swatch"><div class="chip" style="background:#FFE27A"></div><div class="meta"><span class="name">yellow</span><span class="hex">#FFE27A</span></div></div>
+          <div class="swatch"><div class="chip" style="background:#B8E85A"></div><div class="meta"><span class="name">lime</span><span class="hex">#B8E85A</span></div></div>
+          <div class="swatch"><div class="chip" style="background:#5BDFFD"></div><div class="meta"><span class="name">cyan</span><span class="hex">#5BDFFD</span></div></div>
+          <div class="swatch"><div class="chip" style="background:#FF5C8A"></div><div class="meta"><span class="name">pink</span><span class="hex">#FF5C8A</span></div></div>
+          <div class="swatch"><div class="chip" style="background:#FF4D4D"></div><div class="meta"><span class="name">red</span><span class="hex">#FF4D4D</span></div></div>
+          <div class="swatch"><div class="chip" style="background:#4C7EFF"></div><div class="meta"><span class="name">blue</span><span class="hex">#4C7EFF</span></div></div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Typography</h2>
+        <div class="type-stack">
+          <div class="type-row"><span class="label">display-xl</span><span style="font-size:88px;line-height:88px;letter-spacing:-0.03em;font-weight:800">DO NOT ROUND.</span></div>
+          <div class="type-row"><span class="label">headline-lg</span><span style="font-size:40px;line-height:44px;letter-spacing:-0.02em;font-weight:800">직각이 우리의 언어</span></div>
+          <div class="type-row"><span class="label">headline-md</span><span style="font-size:28px;line-height:34px;font-weight:700">섹션 타이틀로 쓰세요</span></div>
+          <div class="type-row"><span class="label">title-lg</span><span style="font-size:20px;line-height:28px;font-weight:700">카드 제목 샘플</span></div>
+          <div class="type-row"><span class="label">body-lg</span><span style="font-size:18px;line-height:28px;font-weight:500">본문 큰 사이즈는 마케팅 페이지에 씁니다.</span></div>
+          <div class="type-row"><span class="label">body-md</span><span style="font-size:16px;line-height:24px;font-weight:500">본문 기본값. 인터페이스 카피 기준.</span></div>
+          <div class="type-row"><span class="label">label-sm</span><span style="font-size:13px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase">UPPERCASE LABEL</span></div>
+          <div class="type-row"><span class="label">mono-md</span><span style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:14px;font-weight:600">const radius = 0;</span></div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Buttons</h2>
+        <div style="display:flex;gap:16px;flex-wrap:wrap">
+          <button class="btn btn-primary">Primary · Yellow</button>
+          <button class="btn btn-secondary">Secondary · White</button>
+          <button class="btn btn-cyan">Accent · Cyan</button>
+          <button class="btn btn-pink">Accent · Pink</button>
+          <button class="btn btn-danger">Destructive</button>
+        </div>
+        <div class="divider"></div>
+        <h3>Tags & Badges</h3>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <span style="background:var(--lime);border:var(--border);padding:4px 10px;font-size:12px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase">New</span>
+          <span style="background:var(--cyan);border:var(--border);padding:4px 10px;font-size:12px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase">Preview</span>
+          <span style="background:var(--primary);border:var(--border);padding:4px 10px;font-size:12px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase">Beta</span>
+          <span style="background:var(--red);border:var(--border);padding:4px 10px;font-size:12px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase">Deprecated</span>
+        </div>
+      </section>
+
+      <section>
+        <h2>Cards</h2>
+        <div class="card-grid">
+          <article class="card">
+            <span class="tag">Feature</span>
+            <h4>Realtime Queues</h4>
+            <p>메시지를 손수 두드리듯, WebSocket + SSE를 한 API로 다룹니다.</p>
+          </article>
+          <article class="card cyan">
+            <span class="tag" style="background:var(--surface)">Live</span>
+            <h4>Multiplayer Canvas</h4>
+            <p>해커톤 시연용 공동 편집 데모 — 3줄 코드로 시작.</p>
+          </article>
+          <article class="card pink">
+            <span class="tag" style="background:var(--yellow)">Bounty</span>
+            <h4>Payments Kit</h4>
+            <p>직관적인 SDK로 후원·구독·1회성 결제를 묶습니다.</p>
+          </article>
+          <article class="card lime">
+            <span class="tag" style="background:var(--surface)">Beta</span>
+            <h4>Vector Index</h4>
+            <p>Edge에서 즉시 쓸 수 있는 임베딩 저장소 — 0 설정.</p>
+          </article>
+        </div>
+      </section>
+
+      <section>
+        <h2>Form</h2>
+        <div class="form-shell">
+          <div class="form-row">
+            <label for="b-email">Email</label>
+            <input class="input" id="b-email" type="email" placeholder="you@brutal.dev" />
+          </div>
+          <div class="form-row">
+            <label for="b-project">Project</label>
+            <input class="input" id="b-project" type="text" placeholder="brutal-starter" />
+          </div>
+          <div style="display:flex;gap:12px;margin-top:8px">
+            <button class="btn btn-primary">Create</button>
+            <button class="btn btn-secondary">Cancel</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
