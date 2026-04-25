@@ -7,7 +7,7 @@ interface Props {
 export default function AppShell({ children }: Props) {
   return (
     <div
-      className="h-screen overflow-hidden"
+      className="flex-1 overflow-hidden min-h-0"
       style={{
         display: 'grid',
         gridTemplateColumns: '1fr 320px',

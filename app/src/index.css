@@ -32,10 +32,13 @@
     box-sizing: border-box;
   }
 
-  html, body, #root {
+  html, body {
     margin: 0;
     padding: 0;
-    height: 100%;
+  }
+
+  #root {
+    height: 100vh;
     background: #04060E;
     color: #D6E4F0;
     font-family: theme('fontFamily.body');
